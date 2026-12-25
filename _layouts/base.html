@@ -1,45 +1,36 @@
 ---
-common-ext-css:
-  - "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css"
-  - "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
-common-js:
-  - "/assets/js/site-interactions.js"
-  - "/assets/js/search.js"
 ---
-
 <!DOCTYPE html>
 <html lang="{{ page.language | default: site.language | default: 'en' }}">
-{% include head.html %}
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-<body>
+    {% include nav.html %}
 
-  {% include gtm_body.html %}
+    {{ content }}
 
-  <a class="skip-link" href="#main-content">Skip to content</a>
+    <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
 
-  <div class="scroll-progress" aria-hidden="true"></div>
+    {% include footer.html %}
+    {% include search-modal.html %}
 
-  {% include nav.html %}
+    <script src="{{ '/assets/js/site-interactions.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/search.js' | relative_url }}"></script>
 
-  {{ content }}
+    {% if page.js %}
+      {% for script in page.js %}
+        <script src="{{ script | relative_url }}"></script>
+      {% endfor %}
+    {% endif %}
 
-  <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
-
-  {% include footer.html %}
-
-  {% include search-modal.html %}
-
-  {% include footer-scripts.html %}
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then((reg) => console.log('ServiceWorker registration successful'))
-          .catch((err) => console.log('ServiceWorker registration failed: ', err));
-      });
-    }
-  </script>
-
-</body>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
 </html>

@@ -1,84 +1,60 @@
-<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}">
+<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular" aria-label="Primary navigation">
+  <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title }}<span class="navbar-status">Notes</span></a>
 
-  {%- if site.title-img -%}
-    <a class="navbar-brand navbar-brand-logo" href="{{ '' | absolute_url }}"><img alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url}}"/></a>
-  {%- elsif site.title -%}
-    <a class="navbar-brand" href="{{ '' | absolute_url }}">{{ site.title }}<span class="navbar-status">Notes</span></a>
-  {%- endif -%}
-
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+  <button class="navbar-toggler" type="button" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
 
   <div class="collapse navbar-collapse" id="main-navbar">
     <ul class="navbar-nav ml-auto">
-      {%- assign current_url = page.url | replace:'index.html','' -%}
-      {%- for link in site.navbar-links -%}
-        {%- if link[1].first %}
-          {%- assign dropdown_active = false -%}
-          {%- for childlink in link[1] -%}
-            {%- for linkparts in childlink -%}
-              {%- assign child_check_url = linkparts[1] | relative_url -%}
-              {%- assign child_check_url_slash = child_check_url | append:'/' -%}
-              {%- assign current_url_slash = current_url | append:'/' -%}
-              {%- if current_url == child_check_url or current_url == child_check_url_slash or current_url_slash == child_check_url -%}
-                {%- assign dropdown_active = true -%}
+      {%- assign current_path = page.url | replace: 'index.html', '' -%}
+      {%- for item in site.navbar-links -%}
+        {%- if item[1].first -%}
+          {%- assign group_active = false -%}
+          {%- for sub in item[1] -%}
+            {%- for entry in sub -%}
+              {%- assign sub_path = entry[1] | relative_url -%}
+              {%- assign sub_slash = sub_path | append: '/' -%}
+              {%- if current_path == sub_path or current_path == sub_slash -%}
+                {%- assign group_active = true -%}
               {%- endif -%}
             {%- endfor -%}
           {%- endfor -%}
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle{% if dropdown_active %} active{% endif %}" href="#" id="navbarDropdown-{{ link[0] | slugify }}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ link[0] }}</a>
-            <div class="dropdown-menu" aria-labelledby="navbarDropdown-{{ link[0] | slugify }}">
-              {%- for childlink in link[1] -%}
-                {%- for linkparts in childlink %}
-                  {%- assign child_url = linkparts[1] -%}
-                  {%- if child_url contains '://' -%}
-                    <a class="dropdown-item" href="{{ child_url }}" target="_blank" rel="noopener">{{ linkparts[0] }}</a>
+            <a class="nav-link dropdown-toggle{% if group_active %} active{% endif %}" href="#" id="nav-dropdown-{{ item[0] | slugify }}" role="button" aria-haspopup="true" aria-expanded="false">{{ item[0] }}</a>
+            <div class="dropdown-menu" aria-labelledby="nav-dropdown-{{ item[0] | slugify }}">
+              {%- for sub in item[1] -%}
+                {%- for entry in sub -%}
+                  {%- if entry[1] contains '://' -%}
+                    <a class="dropdown-item" href="{{ entry[1] }}" target="_blank" rel="noopener noreferrer">{{ entry[0] }}</a>
                   {%- else -%}
-                    <a class="dropdown-item" href="{{ child_url | relative_url }}">{{ linkparts[0] }}</a>
+                    <a class="dropdown-item" href="{{ entry[1] | relative_url }}">{{ entry[0] }}</a>
                   {%- endif -%}
                 {%- endfor -%}
-              {%- endfor %}
+              {%- endfor -%}
             </div>
           </li>
-        {% else %}
-          {%- assign item_url = link[1] | relative_url -%}
-          {%- assign item_url_slash = item_url | append:'/' -%}
-          {%- assign current_url_slash = current_url | append:'/' -%}
+        {%- else -%}
+          {%- assign target_path = item[1] | relative_url -%}
+          {%- assign target_slash = target_path | append: '/' -%}
           <li class="nav-item">
-            <a class="nav-link{% if current_url == item_url or current_url == item_url_slash or current_url_slash == item_url %} active{% endif %}" href="{{ item_url }}">{{ link[0] }}</a>
+            <a class="nav-link{% if current_path == target_path or current_path == target_slash %} active{% endif %}" href="{{ target_path }}">{{ item[0] }}</a>
           </li>
         {%- endif -%}
       {%- endfor -%}
-      {% if site.post_search %}
+
+      {%- if site.post_search -%}
         <li class="nav-item">
-          <a class="nav-link nav-search-link" id="nav-search-link" href="#" title="Search" aria-label="Search">
-            <span id="nav-search-icon" class="fa fa-search"></span>
+          <a class="nav-link nav-search-link" id="nav-search-link" href="#" title="Search (Ctrl+K)" aria-label="Search">
+            <span id="nav-search-icon" class="fa fa-search" aria-hidden="true"></span>
             <span id="nav-search-text" class="sr-only">Search</span>
           </a>
         </li>
       {%- endif -%}
+
       <li class="nav-item">
         {% include theme-toggle.html %}
       </li>
     </ul>
   </div>
-
-  {% if site.navbar-extra %}
-    {% for file in site.navbar-extra %}
-      {% include {{ file }} %}
-    {% endfor %}
-  {% endif %}
-
-  {% if site.avatar and page.show-avatar != false %}
-    <div class="avatar-container">
-      <div class="avatar-img-border">
-        <a href="{{ '' | absolute_url }}">
-          <img alt="Navigation bar avatar" class="avatar-img" src="{{ site.avatar | relative_url }}" />
-        </a>
-      </div>
-    </div>
-  {% endif %}
-
 </nav>
-

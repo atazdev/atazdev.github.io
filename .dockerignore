@@ -30,7 +30,6 @@ ehthumbs.db
 
 # Documentation
 README.md
-CHANGELOG.md
 LICENSE
 screenshot.png
 docs/
@@ -60,4 +59,3 @@ temp/
 
 # Build artifacts
 *.gem
-beautiful-jekyll-theme-*.gem

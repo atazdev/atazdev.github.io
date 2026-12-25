@@ -1,4 +1,4 @@
-name: Beautiful Jekyll CI
+name: Site CI
 on:
   pull_request:
     branches: ["main"]

@@ -1,6 +1,6 @@
 # Docker Setup for Jekyll Site
 
-This directory contains Docker configuration for running your Beautiful Jekyll site in both development and production environments.
+This directory contains Docker configuration for running the Ataz Labs Jekyll site in both development and production environments.
 
 ## Quick Start
 

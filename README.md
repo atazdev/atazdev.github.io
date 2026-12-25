@@ -1,6 +1,6 @@
 # atazdev.github.io
 
-Personal website and technical journal built with Jekyll, based on the Beautiful Jekyll theme, with a separate Vite dashboard prototype.
+Personal website and technical journal built with Jekyll using custom Ataz Labs templates and design tokens, alongside a Vite React dashboard prototype.
 
 ## About
 
@@ -25,7 +25,7 @@ For the full bio and details, see [_pages/aboutme.md](_pages/aboutme.md).
 |-- _includes/                   # Shared HTML partials such as nav and footer
 |
 |-- assets/                      # Site CSS, images, JavaScript, and static assets
-|   `-- css/                     # Beautiful Jekyll and custom styling
+|   `-- css/                     # Custom Ataz Labs styling
 |
 |-- dashboard/                   # Separate Vite-based dashboard prototype
 |   |-- src/                     # Dashboard source files
@@ -41,8 +41,6 @@ For the full bio and details, see [_pages/aboutme.md](_pages/aboutme.md).
 |-- nginx.conf                   # Nginx configuration
 |-- DOCKER.md                    # Docker usage notes
 |-- Gemfile                      # Ruby/Jekyll dependencies
-|-- beautiful-jekyll-theme.gemspec
-|-- CHANGELOG.md
 |-- LICENSE
 `-- README.md
 ```

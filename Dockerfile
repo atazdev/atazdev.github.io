@@ -18,7 +18,7 @@ RUN gem install bundler:2.4.22
 FROM base AS development
 
 # Copy dependency files for caching
-COPY beautiful-jekyll-theme.gemspec Gemfile ./
+COPY Gemfile ./
 
 # Install gems (without deployment mode for development)
 RUN bundle install --jobs 4 --retry 3
@@ -32,8 +32,8 @@ CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--livereload", "
 # Build stage
 FROM base AS builder
 
-# Copy gemspec and Gemfile first for better layer caching
-COPY beautiful-jekyll-theme.gemspec Gemfile ./
+# Copy Gemfile first for better layer caching
+COPY Gemfile ./
 
 # Install gems for production
 RUN bundle config set --local without 'development test' && \
