@@ -1,0 +1,32 @@
+{
+  "name": "atazlabs-site",
+  "type": "module",
+  "version": "5.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "lucide-react": "^1.11.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "sass": "^1.86.3",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
+  }
+}

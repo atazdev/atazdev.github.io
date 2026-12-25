@@ -1,0 +1,160 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../lib/site';
+import { formatDate, getAllPosts, getPostUrl, stripMarkdownLinks } from '../lib/posts';
+
+const projectPosts = (await getAllPosts()).filter((post) => post.data.category === 'projects');
+---
+
+<PageLayout title="Projects" subtitle="Experiments, prototypes, and working notes">
+  <section class="resource-intro">
+    <p class="profile-kicker">Project Index</p>
+    <h2>Technical explorations and supporting work.</h2>
+    <p>
+      A collection of prototypes, research notes, and architectural experiments
+      connected to the journal.
+    </p>
+  </section>
+
+  <div class="project-list">
+    <section class="project-brief">
+      <div class="brief-main">
+        <span class="profile-kicker">Featured Game</span>
+        <h3>Bunker Clearance: 5 Rungs Down</h3>
+        <p>
+          A zero-dependency interactive narrative, tactical puzzle, and escalating trivia
+          descent beneath Fort Douaumont-IX — featuring handcrafted SVG viewports,
+          real-time engineering trials, procedural Web Audio synthesis, and 42 trivia
+          gates playable directly in the browser.
+        </p>
+        <div class="brief-actions">
+          <a href="/projects/bunker-clearance/">Play Game</a>
+          <a href="/2026-12-25-bunker-clearance/">Read Write-up</a>
+          <a href="https://github.com/AmberAnt77/Bunker-Clearance" target="_blank" rel="noopener noreferrer">View source</a>
+        </div>
+      </div>
+      <div class="brief-sidebar">
+        <div>
+          <span class="sidebar-label">Payload</span>
+          <ul class="tech-list">
+            <li>HTML5</li>
+            <li>SVG</li>
+            <li>CSS3</li>
+            <li>Vanilla JS</li>
+            <li>Web Audio</li>
+          </ul>
+        </div>
+        <div>
+          <span class="sidebar-label">Status</span>
+          <span class="status-value">// LIVE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-brief">
+      <div class="brief-main">
+        <span class="profile-kicker">React Island</span>
+        <h3>Dashboard Experiment</h3>
+        <p>
+          An interactive <a href="/dashboard/">operational dashboard</a> built as a React
+          island inside the unified Astro site, rendering live build telemetry and journal
+          density metrics.
+        </p>
+        <div class="brief-actions">
+          <a href="/dashboard/">Launch Dashboard</a>
+          <a href={`https://github.com/${SITE.repository}/blob/main/src/components/DashboardApp.tsx`} target="_blank" rel="noopener noreferrer">View source</a>
+        </div>
+      </div>
+      <div class="brief-sidebar">
+        <div>
+          <span class="sidebar-label">Payload</span>
+          <ul class="tech-list">
+            <li>Astro</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Lucide</li>
+          </ul>
+        </div>
+        <div>
+          <span class="sidebar-label">Status</span>
+          <span class="status-value">// LIVE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-brief">
+      <div class="brief-main">
+        <span class="profile-kicker">Design System</span>
+        <h3>Modern Editorial V2</h3>
+        <p>
+          The current site design system: high-trust editorial surfaces, refined
+          typography scales, balanced grid layouts, and a content-first philosophy.
+        </p>
+        <div class="brief-actions">
+          <a href="/resources/">View resources</a>
+        </div>
+      </div>
+      <div class="brief-sidebar">
+        <div>
+          <span class="sidebar-label">Payload</span>
+          <ul class="tech-list">
+            <li>Astro</li>
+            <li>Sass</li>
+            <li>Inter</li>
+            <li>JetBrains Mono</li>
+          </ul>
+        </div>
+        <div>
+          <span class="sidebar-label">Status</span>
+          <span class="status-value">// PRODUCTION</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-brief">
+      <div class="brief-main">
+        <span class="profile-kicker">Writing System</span>
+        <h3>Knowledge Graph</h3>
+        <p>
+          The journal's series and topic navigation structure, designed to connect
+          recurring themes across security, DevSecOps, and architecture.
+        </p>
+        <div class="brief-actions">
+          <a href="/tags/">Browse topics</a>
+        </div>
+      </div>
+      <div class="brief-sidebar">
+        <div>
+          <span class="sidebar-label">Payload</span>
+          <ul class="tech-list">
+            <li>Astro Collections</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+        <div>
+          <span class="sidebar-label">Status</span>
+          <span class="status-value">// ACTIVE</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {projectPosts.length > 0 && (
+    <section class="topic-section" aria-labelledby="project-posts-heading">
+      <div class="topic-section-header">
+        <h2 id="project-posts-heading">Project Notes</h2>
+        <span><a href="/categories/#projects">Category: projects</a></span>
+      </div>
+      <div class="resource-grid">
+        {projectPosts.map((post) => (
+          <section class="resource-card category-projects">
+            <span>{post.data.category} &middot; {formatDate(post.data.date)}</span>
+            <h3>{stripMarkdownLinks(post.data.title)}</h3>
+            <p>{post.data.summary || post.data.subtitle}</p>
+            <a href={getPostUrl(post)}>Read note</a>
+          </section>
+        ))}
+      </div>
+    </section>
+  )}
+</PageLayout>

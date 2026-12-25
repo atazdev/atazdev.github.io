@@ -1,0 +1,99 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { SITE, type NavItem } from '../lib/site';
+import { slugify } from '../lib/posts';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function normalize(path: string): string {
+  if (!path || path === '/') return '/';
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
+const normalizedCurrent = normalize(currentPath);
+
+function isGroup(item: NavItem): item is { label: string; items: { label: string; href: string }[] } {
+  return 'items' in item;
+}
+---
+
+<nav
+  class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular"
+  aria-label="Primary navigation"
+>
+  <a class="navbar-brand" href="/">
+    {SITE.title}<span class="navbar-status">Notes</span>
+  </a>
+
+  <button
+    class="navbar-toggler"
+    type="button"
+    aria-controls="main-navbar"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+      {SITE.navLinks.map((item) => {
+        if (isGroup(item)) {
+          const groupActive = item.items.some((sub) => normalize(sub.href) === normalizedCurrent);
+          const dropdownId = `nav-dropdown-${slugify(item.label)}`;
+          return (
+            <li class="nav-item dropdown">
+              <a
+                class:list={['nav-link dropdown-toggle', { active: groupActive }]}
+                href="#"
+                id={dropdownId}
+                role="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {item.label}
+              </a>
+              <div class="dropdown-menu" aria-labelledby={dropdownId}>
+                {item.items.map((sub) => (
+                  <a class="dropdown-item" href={sub.href}>
+                    {sub.label}
+                  </a>
+                ))}
+              </div>
+            </li>
+          );
+        }
+
+        const active = normalize(item.href) === normalizedCurrent;
+        return (
+          <li class="nav-item">
+            <a class:list={['nav-link', { active }]} href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+
+      <li class="nav-item">
+        <a
+          class="nav-link nav-search-link"
+          id="nav-search-link"
+          href="#"
+          title="Search (Ctrl+K)"
+          aria-label="Search"
+        >
+          <span id="nav-search-icon" class="fa fa-search" aria-hidden="true"></span>
+          <span id="nav-search-text" class="sr-only">Search</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <ThemeToggle />
+      </li>
+    </ul>
+  </div>
+</nav>

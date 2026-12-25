@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import HomeFeed from '../components/HomeFeed.astro';
+import { SITE } from '../lib/site';
+import { getAllPosts } from '../lib/posts';
+
+const allPosts = await getAllPosts();
+const pagePosts = allPosts.slice(0, SITE.postsPerPage);
+const hasNext = allPosts.length > SITE.postsPerPage;
+---
+
+<PageLayout title={SITE.title} subtitle={SITE.subtitle}>
+  <HomeFeed posts={pagePosts} allPosts={allPosts} nextUrl={hasNext ? '/page/2/' : undefined} />
+</PageLayout>

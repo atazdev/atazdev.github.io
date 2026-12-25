@@ -1,13 +1,18 @@
-# project
-_site
-.sass-cache
-.vagrant
+# Build output
+dist/
+.astro/
 
-# general
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / Editor
 .DS_Store
 Thumbs.db
-ehthumbs.db
-
-Gemfile.lock
-
-.env

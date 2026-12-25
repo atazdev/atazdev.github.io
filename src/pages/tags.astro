@@ -1,0 +1,54 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import {
+  formatDate,
+  getAllPosts,
+  getPostUrl,
+  getTagMap,
+  stripMarkdownLinks,
+} from '../lib/posts';
+
+const allPosts = await getAllPosts();
+const tagMap = getTagMap(allPosts);
+const tagsList = [...tagMap.keys()].sort();
+---
+
+<PageLayout title="Topics" subtitle="Browse the journal by theme">
+  <section class="tags-intro">
+    <p class="profile-kicker">Topic Index</p>
+    <h2>{tagsList.length} topics across {allPosts.length} notes.</h2>
+    <p>Use this page as a map of recurring ideas across the journal.</p>
+  </section>
+
+  <div class="tag-cloud">
+    {tagsList.map((tag) => (
+      <a href={`#${tag}`}>
+        <span>{tag}</span>
+        <strong>{tagMap.get(tag)!.length}</strong>
+      </a>
+    ))}
+  </div>
+
+  <div class="topic-sections">
+    {tagsList.map((tag) => (
+      <section id={tag} class="topic-section">
+        <div class="topic-section-header">
+          <h2>{tag}</h2>
+          <span>{tagMap.get(tag)!.length} notes</span>
+        </div>
+
+        <div class="topic-post-list">
+          {tagMap.get(tag)!.map((post) => (
+            <article class="topic-post">
+              <a href={getPostUrl(post)}>{stripMarkdownLinks(post.data.title)}</a>
+              {(post.data.summary || post.data.subtitle) && (
+                <p>{post.data.summary || post.data.subtitle}</p>
+              )}
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</PageLayout>

@@ -1,71 +1,49 @@
 # atazdev.github.io
 
-Personal website and technical journal built with Jekyll using custom Ataz Labs templates and design tokens, alongside a Vite React dashboard prototype.
+Personal website and technical journal built with **Astro**, **TypeScript**, and **React** (unified build with custom Ataz Labs layouts, design tokens, and interactive operational dashboard).
 
-## About
+## Local Development
 
-- Cybersecurity professional with leadership experience across technical, operational, and strategic environments.
-- Certified Information Systems Security Professional (CISSP).
-
-For the full bio and details, see [_pages/aboutme.md](_pages/aboutme.md).
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # astro check && astro build -> dist/
+npm run preview  # preview production build locally
+```
 
 ## Project Structure
 
 ```text
 .
-|-- _config.yml                  # Main Jekyll site configuration
-|-- index.html                   # Home page entry point
-|-- 404.html                     # Not-found page
-|-- feed.xml                     # RSS feed template
-|-- CNAME                        # Custom domain configuration
-|
-|-- _pages/                      # Standalone site pages with stable permalinks
-|-- _posts/                      # Blog post Markdown files
-|-- _layouts/                    # Jekyll page, post, and home layouts
-|-- _includes/                   # Shared HTML partials such as nav and footer
-|
-|-- assets/                      # Site CSS, images, JavaScript, and static assets
-|   `-- css/                     # Custom Ataz Labs styling
-|
-|-- dashboard/                   # Separate Vite-based dashboard prototype
-|   |-- src/                     # Dashboard source files
-|   |-- vite.config.js           # Dashboard Vite config
-|   `-- package.json             # Dashboard dependencies and scripts
-|
-|-- .stitch/                     # Stitch design-system source of truth
-|-- DESIGN.md                    # Design notes and direction
-|
-|-- .github/workflows/           # GitHub Actions deployment workflows
-|-- Dockerfile                   # Container build for local/server deployment
-|-- docker-compose.yml           # Docker Compose setup
-|-- nginx.conf                   # Nginx configuration
-|-- DOCKER.md                    # Docker usage notes
-|-- Gemfile                      # Ruby/Jekyll dependencies
-|-- LICENSE
-`-- README.md
+├── astro.config.mjs             # Astro + React + Sitemap configuration
+├── package.json                 # Unified Node/Astro/React dependencies
+├── tsconfig.json                # TypeScript strict configuration
+├── src/
+│   ├── content.config.ts        # Zod-validated Markdown blog collection schema
+│   ├── content/posts/           # Blog posts (YYYY-MM-DD-slug.md)
+│   ├── layouts/                 # Clean-room Base, Page, Default, and Post layouts
+│   ├── components/              # Navbar, Footer, SearchModal, Newsletter, DashboardApp (React)
+│   ├── pages/                   # Site pages, pagination, [slug], RSS, and JSON endpoints
+│   ├── styles/                  # Modern Editorial V2 Sass design system + dashboard CSS
+│   └── lib/                     # Site config and post helpers
+├── public/
+│   ├── CNAME                    # Custom domain (atakuzi.com)
+│   ├── assets/                  # Images and vanilla JS (search, interactions)
+│   └── projects/                # Standalone static projects (e.g., bunker-clearance)
+├── .github/workflows/
+│   ├── deploy.yml               # GitHub Pages Astro deployment workflow
+│   └── ci.yml                   # Pull-request typecheck & build validation
+├── Dockerfile                   # Multi-stage Node 22 -> Nginx 1.27 build
+├── docker-compose.yml           # Local dev and production container setup
+└── LICENSE                      # MIT License (Copyright Ataz Labs)
 ```
 
-## Blog Posts
+## Authoring New Posts
 
-Blog posts live in `_posts/` and follow Jekyll's date-prefixed filename convention:
-
-```text
-YYYY-MM-DD-post-title.md
-```
-
-Featured examples:
-
-- `2021-09-11-market toolkit.md` - curated investing and market research resources.
-- `2025-10-12-System design101.md` - system design guides and architecture case studies.
-- `2026-01-27-gitops-modern-age.md` - GitOps and modern delivery practices.
-
-## Authoring Checklist
-
-Use this front matter for new posts:
+Add a Markdown file in `src/content/posts/YYYY-MM-DD-post-slug.md`:
 
 ```yaml
 ---
-layout: post
 title: "Post title"
 subtitle: "Short supporting line"
 date: YYYY-MM-DD
@@ -76,16 +54,3 @@ summary: "One sentence used for cards, search, SEO, and related posts."
 tags: [devsecops, security, automation]
 ---
 ```
-
-Guidelines:
-
-- Keep `summary` under 160 characters when possible.
-- Use one lowercase `category` for the primary theme.
-- Use `series` when the post belongs to a recurring writing path.
-- Add 3-8 tags, ordered from broad to specific.
-- Prefer H2/H3 headings so the article table of contents is useful.
-- Add `last-updated` for evergreen technical references.
-
-## Design System
-
-The current visual direction is documented in [.stitch/DESIGN.md](.stitch/DESIGN.md): a quiet technical journal with dark surfaces, restrained accents, and readable editorial hierarchy.

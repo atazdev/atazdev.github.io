@@ -1,0 +1,46 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import {
+  formatDate,
+  getAllPosts,
+  getPostUrl,
+  getSeriesMap,
+  slugify,
+  stripMarkdownLinks,
+} from '../lib/posts';
+
+const allPosts = await getAllPosts();
+const seriesMap = getSeriesMap(allPosts);
+const seriesNames = [...seriesMap.keys()].sort();
+---
+
+<PageLayout title="Series" subtitle="Follow connected writing paths">
+  <section class="tags-intro">
+    <p class="profile-kicker">Series Index</p>
+    <h2>{seriesNames.length} writing series.</h2>
+    <p>Follow recurring themes across related essays and technical notes.</p>
+  </section>
+
+  <div class="topic-sections">
+    {seriesNames.map((series) => (
+      <section id={slugify(series)} class="topic-section">
+        <div class="topic-section-header">
+          <h2>{series}</h2>
+          <span>Series</span>
+        </div>
+
+        <div class="topic-post-list">
+          {seriesMap.get(series)!.map((post) => (
+            <article class="topic-post">
+              <a href={getPostUrl(post)}>{stripMarkdownLinks(post.data.title)}</a>
+              {(post.data.summary || post.data.subtitle) && (
+                <p>{post.data.summary || post.data.subtitle}</p>
+              )}
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</PageLayout>

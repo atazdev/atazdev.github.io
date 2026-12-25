@@ -1,61 +1,22 @@
-# Git
 .git
 .gitignore
 .gitattributes
-
-# Jekyll build output
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-
-# Dependencies
-vendor/
-.bundle/
-Gemfile.lock
-
-# IDE and editor files
+node_modules/
+dist/
+.astro/
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 .DS_Store
-*.code-workspace
-
-# OS files
 Thumbs.db
-ehthumbs.db
-.vagrant/
-
-# Documentation
-README.md
-LICENSE
-screenshot.png
-docs/
-
-# CI/CD
-.github/
-.gitlab-ci.yml
-.travis.yml
-
-# Docker files (don't include in image)
+*.code-workspace
 Dockerfile
 docker-compose.yml
 .dockerignore
-
-# Environment files
+.github/
+README.md
+DOCKER.md
+LICENSE
+SECURITY.md
 .env
-.env.local
-.env.*.local
-
-# Logs
+.env.*
 *.log
-
-# Temporary files
-tmp/
-temp/
-.tmp/
-
-# Build artifacts
-*.gem

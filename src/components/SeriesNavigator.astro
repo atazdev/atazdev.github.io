@@ -1,0 +1,44 @@
+---
+import { type PostEntry, getPostUrl, stripMarkdownLinks } from '../lib/posts';
+
+interface Props {
+  series: string;
+  currentId: string;
+  allPosts: PostEntry[];
+}
+
+const { series, currentId, allPosts } = Astro.props;
+const seriesPosts = allPosts
+  .filter((post) => post.data.series === series)
+  .slice()
+  .reverse();
+---
+
+<div class="series-navigator">
+  <div class="series-header">
+    <span class="series-label">// SERIES: {series}</span>
+  </div>
+
+  <ul class="series-list">
+    {seriesPosts.map((item) => {
+      const isCurrent = item.id === currentId;
+      return (
+        <li class:list={['series-item', { active: isCurrent }]}>
+          <div class="series-marker"></div>
+          <div class="series-link-wrapper">
+            {isCurrent ? (
+              <>
+                <span class="series-current">{stripMarkdownLinks(item.data.title)}</span>
+                <span class="series-status">(CURRENT STEP)</span>
+              </>
+            ) : (
+              <a href={getPostUrl(item)} class="series-link">
+                {stripMarkdownLinks(item.data.title)}
+              </a>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</div>

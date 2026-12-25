@@ -1,0 +1,58 @@
+---
+import '../styles/dashboard.css';
+import DashboardApp from '../components/DashboardApp';
+import {
+  formatIsoDate,
+  getAllPosts,
+  getCategoryMap,
+  getPostUrl,
+  getTagMap,
+  getTopTags,
+  stripMarkdownLinks,
+  truncateWords,
+} from '../lib/posts';
+
+const posts = await getAllPosts();
+const tagMap = getTagMap(posts);
+const categoryMap = getCategoryMap(posts);
+const now = new Date();
+const lastBuild = `${now.toISOString().slice(0, 10)} ${now.toISOString().slice(11, 19)}`;
+
+const initialData = {
+  site_stats: {
+    total_posts: posts.length,
+    total_tags: tagMap.size,
+    total_categories: categoryMap.size,
+    last_build: lastBuild,
+    top_tags: getTopTags(posts, 5),
+  },
+  latest_posts: posts.slice(0, 5).map((post) => ({
+    title: stripMarkdownLinks(post.data.title),
+    url: getPostUrl(post),
+    date: formatIsoDate(post.data.date),
+    category: post.data.category || 'General',
+    summary: truncateWords(post.data.summary || post.data.subtitle || '', 10),
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATAZ_COMMAND_CENTER // Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <DashboardApp client:load initialData={initialData} />
+    </div>
+  </body>
+</html>

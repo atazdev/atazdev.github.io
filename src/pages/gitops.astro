@@ -1,0 +1,45 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { getAllPosts, getPostUrl, stripMarkdownLinks } from '../lib/posts';
+
+const posts = (await getAllPosts()).filter(
+  (post) => post.data.category === 'gitops' || post.data.tags.includes('gitops')
+);
+---
+
+<PageLayout title="GitOps" subtitle="Declarative operations and reproducible infrastructure">
+  <section class="resource-intro">
+    <p class="profile-kicker">Cornerstone Topic</p>
+    <h2>GitOps turns operational intent into reviewable, versioned, recoverable state.</h2>
+    <p>
+      Notes on declarative infrastructure, automated reconciliation, software supply
+      chains, and delivery practices that keep complex systems understandable.
+    </p>
+  </section>
+
+  <div class="concept-grid">
+    <section>
+      <h3>Why It Matters</h3>
+      <p>Operational systems become safer when desired state is explicit, reviewable, and reversible.</p>
+    </section>
+    <section>
+      <h3>Key Concepts</h3>
+      <p>Declarative state, reconciliation, pull-request workflows, drift detection, and rollback.</p>
+    </section>
+    <section>
+      <h3>Start With</h3>
+      <p>Start with GitOps in the age of AI, then connect it to pipeline governance and policy-as-code.</p>
+    </section>
+  </div>
+
+  <div class="resource-grid">
+    {posts.map((post) => (
+      <section class="resource-card">
+        <span>{post.data.category || 'gitops'}</span>
+        <h3>{stripMarkdownLinks(post.data.title)}</h3>
+        <p>{post.data.summary || post.data.subtitle}</p>
+        <a href={getPostUrl(post)}>Read note</a>
+      </section>
+    ))}
+  </div>
+</PageLayout>

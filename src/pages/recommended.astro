@@ -1,0 +1,28 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { getAllPosts, getPostUrl, stripMarkdownLinks } from '../lib/posts';
+
+const featuredPosts = (await getAllPosts()).filter((post) => post.data.featured);
+---
+
+<PageLayout title="Recommended Reading" subtitle="A short path for new readers">
+  <section class="resource-intro">
+    <p class="profile-kicker">Recommended</p>
+    <h2>Start with these notes if you are new here.</h2>
+    <p>
+      A curated set of posts that best represent the site's themes: secure delivery,
+      AI governance, architecture, and technical systems thinking.
+    </p>
+  </section>
+
+  <div class="resource-grid">
+    {featuredPosts.map((post) => (
+      <section class="resource-card">
+        <span>{post.data.category || 'note'}</span>
+        <h3>{stripMarkdownLinks(post.data.title)}</h3>
+        <p>{post.data.summary || post.data.subtitle}</p>
+        <a href={getPostUrl(post)}>Read note</a>
+      </section>
+    ))}
+  </div>
+</PageLayout>

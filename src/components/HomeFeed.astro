@@ -1,0 +1,184 @@
+---
+import {
+  type PostEntry,
+  estimateReadMinutes,
+  formatDate,
+  getPostUrl,
+  getTagMap,
+  slugify,
+  stripMarkdownLinks,
+  truncateWords,
+} from '../lib/posts';
+
+interface Props {
+  posts: PostEntry[];
+  allPosts: PostEntry[];
+  prevUrl?: string;
+  nextUrl?: string;
+}
+
+const { posts, allPosts, prevUrl, nextUrl } = Astro.props;
+const recentlyUpdated = allPosts.filter((p) => p.data['last-updated']).slice(0, 3);
+const sortedTags = [...getTagMap(allPosts).keys()].sort().slice(0, 8);
+const featured = posts[0];
+const restPosts = posts.slice(1);
+---
+
+<section class="home-intro" aria-labelledby="home-intro-title">
+  <p class="home-kicker">Technical Journal</p>
+  <h1 id="home-intro-title">Notes on secure systems, software delivery, and applied AI.</h1>
+  <p>
+    Field-informed writing on cybersecurity, DevSecOps, architecture, automation,
+    and the engineering practices that make complex systems more trustworthy.
+  </p>
+  <div class="home-actions" aria-label="Primary links">
+    <a href="/aboutme/">About</a>
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/tags/">Topics</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</section>
+
+<section class="start-here" aria-labelledby="start-here-title">
+  <div>
+    <p class="home-kicker">Start Here</p>
+    <h2 id="start-here-title">Choose a path through the journal.</h2>
+  </div>
+  <div class="start-here-grid">
+    <a href="/devsecops/">
+      <span>DevSecOps</span>
+      <strong>Secure delivery, policy-as-code, and platform practices.</strong>
+    </a>
+    <a href="/ai-governance/">
+      <span>Applied AI</span>
+      <strong>Governance, agents, automation, and AI-enabled workflows.</strong>
+    </a>
+    <a href="/architecture/">
+      <span>Architecture</span>
+      <strong>System design, cloud patterns, and resilient operating models.</strong>
+    </a>
+  </div>
+</section>
+
+{recentlyUpdated.length > 0 && (
+  <section class="recommended-strip" aria-labelledby="updated-title">
+    <div class="section-label">
+      <span id="updated-title">Recently Updated</span>
+      <span>Evergreen notes</span>
+    </div>
+    <div class="mini-card-grid">
+      {recentlyUpdated.map((post) => (
+        <a
+          class:list={['mini-card', post.data.category ? `category-${slugify(post.data.category)}` : '']}
+          href={getPostUrl(post)}
+        >
+          <span>{formatDate(post.data['last-updated']!)}</span>
+          <strong>{stripMarkdownLinks(post.data.title)}</strong>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+{sortedTags.length > 0 && (
+  <section class="topic-filter" aria-label="Filter journal by topic">
+    <span>Browse by topic</span>
+    <div class="topic-filter-controls">
+      <button class="topic-filter-button active" type="button" data-filter="all">All</button>
+      {sortedTags.map((tag) => (
+        <button class="topic-filter-button" type="button" data-filter={slugify(tag)}>
+          {tag}
+        </button>
+      ))}
+    </div>
+  </section>
+)}
+
+{featured && (
+  <section class="featured-post" aria-labelledby="featured-post-title">
+    <div class="section-label">
+      <span>Featured Essay</span>
+      <span>{formatDate(featured.data.date)}</span>
+    </div>
+
+    <a
+      href={getPostUrl(featured)}
+      class="post-preview featured-preview"
+      data-tags={featured.data.tags.map(slugify).join(' ')}
+    >
+      <div class="post-content">
+        <span class="post-category">
+          {featured.data.category || featured.data.tags[0] || 'Journal'}
+        </span>
+        <p class="post-meta">
+          {formatDate(featured.data.date)} &bull; {estimateReadMinutes(featured.body)} min read
+        </p>
+        <h2 id="featured-post-title" class="post-title">
+          {stripMarkdownLinks(featured.data.title)}
+        </h2>
+        <p class="post-subtitle">
+          {truncateWords(featured.data.summary || featured.data.subtitle || '', 30)}
+        </p>
+
+        <div class="post-tags-mini">
+          {featured.data.tags.slice(0, 3).map((tag) => (
+            <span class="tag-badge">#{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      {featured.data['share-img'] && (
+        <div class="post-image">
+          <img src={featured.data['share-img']} alt="" />
+        </div>
+      )}
+    </a>
+  </section>
+)}
+
+<div class="feed-summary">
+  <span>Latest Notes</span>
+  <span>{posts.length} shown</span>
+</div>
+
+<div class="posts-list">
+  {restPosts.map((post) => (
+    <a
+      href={getPostUrl(post)}
+      class="post-preview"
+      data-tags={post.data.tags.map(slugify).join(' ')}
+    >
+      <div class="post-content">
+        <span class="post-category">
+          {post.data.category || post.data.tags[0] || 'Note'}
+        </span>
+        <p class="post-meta">{formatDate(post.data.date)}</p>
+        <h2 class="post-title">{stripMarkdownLinks(post.data.title)}</h2>
+        <p class="post-subtitle">
+          {truncateWords(post.data.summary || post.data.subtitle || '', 25)}
+        </p>
+      </div>
+
+      {post.data['share-img'] && (
+        <div class="post-image">
+          <img src={post.data['share-img']} alt="" />
+        </div>
+      )}
+    </a>
+  ))}
+</div>
+
+{(prevUrl || nextUrl) && (
+  <ul class="pagination main-pager">
+    {prevUrl && (
+      <li class="page-item previous">
+        <a class="page-link" href={prevUrl}>&larr; Newer Posts</a>
+      </li>
+    )}
+    {nextUrl && (
+      <li class="page-item next">
+        <a class="page-link" href={nextUrl}>Older Posts &rarr;</a>
+      </li>
+    )}
+  </ul>
+)}

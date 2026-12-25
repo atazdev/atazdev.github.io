@@ -1,0 +1,55 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import {
+  formatDate,
+  getAllPosts,
+  getCategoryMap,
+  getPostUrl,
+  slugify,
+  stripMarkdownLinks,
+} from '../lib/posts';
+
+const allPosts = await getAllPosts();
+const categoryMap = getCategoryMap(allPosts);
+const categories = [...categoryMap.keys()].sort();
+---
+
+<PageLayout title="Categories" subtitle="Browse by primary editorial theme">
+  <section class="tags-intro">
+    <p class="profile-kicker">Category Index</p>
+    <h2>{categories.length} primary categories.</h2>
+    <p>Use categories for a higher-level view than tags or series.</p>
+  </section>
+
+  <div class="tag-cloud">
+    {categories.map((category) => (
+      <a href={`#${slugify(category)}`}>
+        <span>{category}</span>
+        <strong>{categoryMap.get(category)!.length}</strong>
+      </a>
+    ))}
+  </div>
+
+  <div class="topic-sections">
+    {categories.map((category) => (
+      <section id={slugify(category)} class="topic-section">
+        <div class="topic-section-header">
+          <h2>{category}</h2>
+          <span>Category</span>
+        </div>
+
+        <div class="topic-post-list">
+          {categoryMap.get(category)!.map((post) => (
+            <article class="topic-post">
+              <a href={getPostUrl(post)}>{stripMarkdownLinks(post.data.title)}</a>
+              {(post.data.summary || post.data.subtitle) && (
+                <p>{post.data.summary || post.data.subtitle}</p>
+              )}
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</PageLayout>

@@ -1,0 +1,227 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
+import SeriesNavigator from '../components/SeriesNavigator.astro';
+import { SITE } from '../lib/site';
+import {
+  type PostEntry,
+  estimateReadMinutes,
+  formatDate,
+  getPostUrl,
+  getRelatedPosts,
+  slugify,
+  stripMarkdownLinks,
+} from '../lib/posts';
+
+interface Props {
+  post: PostEntry;
+  allPosts: PostEntry[];
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
+}
+
+const { post, allPosts, prevPost, nextPost } = Astro.props;
+const { data } = post;
+const cleanTitle = stripMarkdownLinks(data.title);
+const readMinutes = estimateReadMinutes(post.body);
+const relatedPosts = getRelatedPosts(post, allPosts, 3);
+const fullWidth = Boolean(data['full-width']);
+const lastUpdated = data['last-updated'];
+const showToc = data.toc !== false;
+const articleClasses = [
+  'blog-post',
+  data['resource-index'] ? 'resource-index-post' : '',
+  data['resource-theme'] || '',
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<BaseLayout
+  title={cleanTitle}
+  description={data.summary || data.subtitle || SITE.description}
+  image={data['share-img'] || SITE.defaultShareImg}
+  type="article"
+  publishedTime={data.date.toISOString()}
+  modifiedTime={lastUpdated?.toISOString()}
+>
+  <header class="header-section">
+    <div class="intro-header no-img">
+      <div class="container-md">
+        <div class="row">
+          <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+            <div class="post-heading">
+              <h1>{cleanTitle}</h1>
+              {data.subtitle && <h2 class="post-subheading">{data.subtitle}</h2>}
+              <span class="post-meta">Posted on {formatDate(data.date)}</span>
+              {lastUpdated && (
+                <span class="post-meta">
+                  <span class="d-none d-md-inline middot">&middot;</span>
+                  Last updated {formatDate(lastUpdated)}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="reading-progress-container">
+    <div id="reading-progress-bar" class="reading-progress-bar"></div>
+  </div>
+
+  <main id="main-content" class={fullWidth ? 'container-fluid' : 'container-md'}>
+    <div class="row">
+      <div class={fullWidth ? 'col' : 'col-xl-8 offset-xl-2 col-lg-10 offset-lg-1'}>
+        {data.tags.length > 0 && (
+          <div class="post-classification">
+            <span>{formatDate(data.date)}</span>
+            {lastUpdated && <span>Updated {formatDate(lastUpdated)}</span>}
+            <span>{readMinutes} min read</span>
+            {data.category && (
+              <a href={`/categories/#${slugify(data.category)}`}>{data.category}</a>
+            )}
+            {data.series && (
+              <a href={`/series/#${slugify(data.series)}`}>{data.series}</a>
+            )}
+            <span class="tag-list">
+              {data.tags.map((tag) => (
+                <a href={`/tags/#${tag}`}>#{tag}</a>
+              ))}
+            </span>
+          </div>
+        )}
+
+        <div class="ai-image-disclaimer" role="note" aria-label="AI Image Disclaimer">
+          <span class="disclaimer-badge">AI VISUALS</span>
+          <span class="disclaimer-text">
+            Hero graphics and illustrations featured across all notes are AI-generated for concept representation.
+          </span>
+        </div>
+
+        <article class={articleClasses}>
+          {showToc && (
+            <nav class="article-toc" aria-label="Article contents">
+              <div class="section-label">
+                <span>Contents</span>
+                <span>On this page</span>
+              </div>
+              <ol class="article-toc-list"></ol>
+            </nav>
+          )}
+          <slot />
+        </article>
+
+        {data.tags.length > 0 && (
+          <div class="blog-tags">
+            {data.tags.map((tag) => (
+              <a href={`/tags/#${tag}`}>{tag}</a>
+            ))}
+          </div>
+        )}
+
+        {data.series && (
+          <SeriesNavigator series={data.series} currentId={post.id} allPosts={allPosts} />
+        )}
+
+        {relatedPosts.length > 0 && (
+          <aside class="related-posts" aria-labelledby="related-posts-title">
+            <div class="section-label">
+              <span id="related-posts-title">Related Notes</span>
+              <span>More to read</span>
+            </div>
+            <div class="related-post-grid">
+              {relatedPosts.map((related) => (
+                <a href={getPostUrl(related)}>
+                  <time datetime={related.data.date.toISOString()}>
+                    {formatDate(related.data.date)}
+                  </time>
+                  <strong>{stripMarkdownLinks(related.data.title)}</strong>
+                  {(related.data.summary || related.data.subtitle) && (
+                    <span>{related.data.summary || related.data.subtitle}</span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </aside>
+        )}
+
+        <div class="post-actions">
+          <a
+            href={`https://github.com/${SITE.repository}/edit/main/src/content/posts/${post.id}.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Edit this note on GitHub
+          </a>
+        </div>
+
+        <Newsletter />
+
+        <aside class="discussion-block" style="margin-top: 4rem;">
+          <span class="profile-kicker">Connect</span>
+          <h2 id="discussion-block-title" style="font-size: 1.5rem;">
+            Have a correction, question, or related idea?
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            The best way to continue the thread is direct email or a GitHub edit suggestion.
+          </p>
+          <div class="follow-actions" style="margin-top: 1.5rem;">
+            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(cleanTitle)}`}>Email</a>
+            <a
+              href={`https://github.com/${SITE.repository}/edit/main/src/content/posts/${post.id}.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+        </aside>
+
+        <ul class="pagination blog-pager">
+          {prevPost && (
+            <li class="page-item previous">
+              <a
+                class="page-link"
+                href={getPostUrl(prevPost)}
+                title={stripMarkdownLinks(prevPost.data.title)}
+              >
+                &larr; Previous
+              </a>
+            </li>
+          )}
+          <li class="page-item">
+            <a class="page-link" href="/">Journal</a>
+          </li>
+          {nextPost && (
+            <li class="page-item next">
+              <a
+                class="page-link"
+                href={getPostUrl(nextPost)}
+                title={stripMarkdownLinks(nextPost.data.title)}
+              >
+                Next &rarr;
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline>
+    document.addEventListener(
+      'scroll',
+      function () {
+        const progressBar = document.getElementById('reading-progress-bar');
+        if (!progressBar) return;
+        const totalHeight =
+          document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+        progressBar.style.width = progress + '%';
+      },
+      { passive: true }
+    );
+  </script>
+</BaseLayout>

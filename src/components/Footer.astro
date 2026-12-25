@@ -1,0 +1,90 @@
+---
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container-md site-footer">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <ul class="list-inline text-center footer-links">
+          <li class="list-inline-item">
+            <a href="/feed.xml" title="RSS">
+              <span class="fa-stack fa-lg" aria-hidden="true">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+              <span class="sr-only">RSS</span>
+            </a>
+          </li>
+          <li class="list-inline-item">
+            <a href={`mailto:${SITE.email}`} title="Email">
+              <span class="fa-stack fa-lg" aria-hidden="true">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+              </span>
+              <span class="sr-only">Email</span>
+            </a>
+          </li>
+          <li class="list-inline-item">
+            <a
+              href={`https://github.com/${SITE.github}`}
+              title="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="fa-stack fa-lg" aria-hidden="true">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+              </span>
+              <span class="sr-only">GitHub</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="copyright text-muted">
+          {SITE.author} &nbsp;&bull;&nbsp; {year} &nbsp;&bull;&nbsp;
+          <span class="author-site">
+            <a href={SITE.url}>{SITE.urlPretty}</a>
+          </span>
+          &nbsp;&bull;&nbsp; <span class="footer-note">Quiet technical notes</span>
+        </p>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          {SITE.footerLinks.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('pre').forEach(function (block) {
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'code-copy-btn';
+      copyBtn.type = 'button';
+      copyBtn.textContent = 'COPY';
+      block.appendChild(copyBtn);
+
+      copyBtn.addEventListener('click', function () {
+        const code = block.querySelector('code');
+        const text = code ? code.innerText : block.innerText;
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = 'COPIED';
+          copyBtn.style.background = 'var(--accent-green)';
+          copyBtn.style.color = 'var(--bg-primary)';
+          setTimeout(function () {
+            copyBtn.textContent = 'COPY';
+            copyBtn.style.background = '';
+            copyBtn.style.color = '';
+          }, 2000);
+        });
+      });
+    });
+  });
+</script>

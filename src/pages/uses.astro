@@ -1,0 +1,40 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout title="Uses" subtitle="Tools, stack, and workflows">
+  <section class="resource-intro">
+    <p class="profile-kicker">Uses</p>
+    <h2>Tools and workflows behind the site and writing system.</h2>
+    <p>
+      A concise reference for the software, practices, and publishing patterns used
+      around this journal.
+    </p>
+  </section>
+
+  <div class="resource-grid">
+    <section class="resource-card">
+      <span>Publishing</span>
+      <h3>Astro &amp; GitHub Pages</h3>
+      <p>Static-site publishing with typed Markdown content collections, zero-JS pages by default, and GitHub Actions deployment.</p>
+    </section>
+
+    <section class="resource-card">
+      <span>Design</span>
+      <h3>Quiet Technical Journal</h3>
+      <p>Dark editorial surfaces, restrained motion, topic maps, and structured post metadata.</p>
+    </section>
+
+    <section class="resource-card">
+      <span>Interactive</span>
+      <h3>Unified React Islands</h3>
+      <p>The operational dashboard runs as a first-class React island directly inside the site build.</p>
+    </section>
+
+    <section class="resource-card">
+      <span>Writing</span>
+      <h3>Structured Front Matter</h3>
+      <p>Posts use Zod-validated category, series, summary, and tags metadata to improve discovery and reuse.</p>
+    </section>
+  </div>
+</PageLayout>
