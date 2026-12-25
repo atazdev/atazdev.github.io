@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bunker Clearance emblem">
+  <rect width="64" height="64" rx="14" fill="#0c0e10"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#e07a22" stroke-width="2.5"/>
+  <!-- Buried concrete carapace -->
+  <path d="M10 42 Q20 26 32 26 Q44 26 54 42 Z" fill="#394149" stroke="#6bc2d4" stroke-width="1.8"/>
+  <!-- 155mm sensor cupola -->
+  <path d="M22 28 A10 8 0 0 1 42 28 Z" fill="#16191d" stroke="#e07a22" stroke-width="2"/>
+  <circle cx="32" cy="24" r="2.6" fill="#ef4444"/>
+  <!-- 5 rungs ladder indicator -->
+  <g stroke="#e07a22" stroke-width="2.2" stroke-linecap="round">
+    <line x1="25" y1="46" x2="39" y2="46"/>
+    <line x1="27" y1="51" x2="37" y2="51"/>
+    <line x1="29" y1="56" x2="35" y2="56"/>
+  </g>
+</svg>
