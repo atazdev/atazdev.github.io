@@ -50,26 +50,19 @@
   box-shadow: 0 0 8px rgba(5, 150, 105, 0.3);
 }
 
-/* Code inline — ensure text is readable */
-:root.light-mode code {
+/* Code inline — ensure text is readable without overriding fenced code blocks */
+:root.light-mode :not(pre) > code {
   color: var(--accent-blue) !important;
   background: rgba(37, 99, 235, 0.07) !important;
   border-color: rgba(37, 99, 235, 0.2) !important;
 }
 
-/* Code blocks */
-:root.light-mode .highlight {
-  border-left-color: var(--accent-blue) !important;
-}
-
-:root.light-mode pre {
+/* Code blocks — Shiki dual theme renders github-light inline colors by default */
+:root.light-mode pre,
+:root.light-mode pre.astro-code {
   background: #F8FAFC !important;
   border-color: var(--border) !important;
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important;
-}
-
-:root.light-mode .highlight > pre {
-  color: var(--text-primary) !important;
 }
 
 /* Reading progress bar — remove dark glow */
@@ -89,9 +82,23 @@
   background-color: rgba(255, 255, 255, 0.95);
 }
 
-/* Search overlay backdrop */
-:root.light-mode #beautifuljekyll-search-overlay {
-  background-color: rgba(248, 250, 252, 0.99) !important;
+/* Search modal in light mode */
+:root.light-mode .search-modal-overlay {
+  background: rgba(248, 250, 252, 0.85);
+}
+
+:root.light-mode .search-modal-content {
+  background: #FFFFFF;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+:root.light-mode .search-modal-header {
+  background: #F8FAFC;
+}
+
+:root.light-mode .search-result-item:hover,
+:root.light-mode .search-result-item.active {
+  background: rgba(37, 99, 235, 0.06);
 }
 
 /* Image shadow in posts */

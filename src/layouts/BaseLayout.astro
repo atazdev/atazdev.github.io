@@ -71,6 +71,13 @@ const ogImage = new URL(image, SITE.url).toString();
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css"
     />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'clinical') {
+          document.documentElement.classList.add('light-mode');
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

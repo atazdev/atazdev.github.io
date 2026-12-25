@@ -16,12 +16,9 @@ COPY . .
 ENV ASTRO_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM nginx:1.27-alpine AS production
+FROM nginxinc/nginx-unprivileged:1.27-alpine AS production
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=builder /app/dist /usr/share/nginx/html
-RUN chown -R nginx:nginx /usr/share/nginx/html && \
-    chmod -R 755 /usr/share/nginx/html
-USER nginx
+COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget --quiet --tries=1 --spider http://localhost/ || exit 1
-EXPOSE 80
+    CMD wget --quiet --tries=1 --spider http://localhost:8080/ || exit 1
+EXPOSE 8080

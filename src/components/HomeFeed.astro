@@ -3,10 +3,11 @@ import {
   type PostEntry,
   estimateReadMinutes,
   formatDate,
+  getPostSummary,
+  getPostTitle,
   getPostUrl,
   getTagMap,
   slugify,
-  stripMarkdownLinks,
   truncateWords,
 } from '../lib/posts';
 
@@ -73,7 +74,7 @@ const restPosts = posts.slice(1);
           href={getPostUrl(post)}
         >
           <span>{formatDate(post.data['last-updated']!)}</span>
-          <strong>{stripMarkdownLinks(post.data.title)}</strong>
+          <strong>{getPostTitle(post)}</strong>
         </a>
       ))}
     </div>
@@ -103,7 +104,13 @@ const restPosts = posts.slice(1);
 
     <a
       href={getPostUrl(featured)}
-      class="post-preview featured-preview"
+      class:list={[
+        'post-preview',
+        'post-featured',
+        'featured-preview',
+        { 'post-has-image': Boolean(featured.data['share-img']) },
+        featured.data.category ? `category-${slugify(featured.data.category)}` : '',
+      ]}
       data-tags={featured.data.tags.map(slugify).join(' ')}
     >
       <div class="post-content">
@@ -114,10 +121,10 @@ const restPosts = posts.slice(1);
           {formatDate(featured.data.date)} &bull; {estimateReadMinutes(featured.body)} min read
         </p>
         <h2 id="featured-post-title" class="post-title">
-          {stripMarkdownLinks(featured.data.title)}
+          {getPostTitle(featured)}
         </h2>
         <p class="post-subtitle">
-          {truncateWords(featured.data.summary || featured.data.subtitle || '', 30)}
+          {truncateWords(getPostSummary(featured), 30)}
         </p>
 
         <div class="post-tags-mini">
@@ -145,7 +152,11 @@ const restPosts = posts.slice(1);
   {restPosts.map((post) => (
     <a
       href={getPostUrl(post)}
-      class="post-preview"
+      class:list={[
+        'post-preview',
+        { 'post-has-image': Boolean(post.data['share-img']) },
+        post.data.category ? `category-${slugify(post.data.category)}` : '',
+      ]}
       data-tags={post.data.tags.map(slugify).join(' ')}
     >
       <div class="post-content">
@@ -153,9 +164,9 @@ const restPosts = posts.slice(1);
           {post.data.category || post.data.tags[0] || 'Note'}
         </span>
         <p class="post-meta">{formatDate(post.data.date)}</p>
-        <h2 class="post-title">{stripMarkdownLinks(post.data.title)}</h2>
+        <h2 class="post-title">{getPostTitle(post)}</h2>
         <p class="post-subtitle">
-          {truncateWords(post.data.summary || post.data.subtitle || '', 25)}
+          {truncateWords(getPostSummary(post), 25)}
         </p>
       </div>
 

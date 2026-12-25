@@ -1938,22 +1938,6 @@ nav.footer-links a:hover {
   color: var(--accent-blue) !important;
 }
 
-/* --- Search overlay --- */
-#beautifuljekyll-search-overlay {
-  background-color: var(--surface-97) !important;
-}
-
-#nav-search-input {
-  background-color: var(--bg-surface) !important;
-  border-color: var(--border) !important;
-  color: var(--text-primary) !important;
-  font-family: var(--font-mono) !important;
-}
-
-#nav-search-exit {
-  color: var(--text-muted) !important;
-}
-
 /* --- Images in posts --- */
 .blog-post img {
   border: 1px solid var(--border);
@@ -2301,100 +2285,6 @@ nav.footer-links a:hover {
   }
 }
 
-/* --- Search polish --- */
-#beautifuljekyll-search-overlay {
-  padding: 6rem 1rem 2rem;
-}
-
-#nav-search-input {
-  max-width: 46rem;
-  border-radius: 12px !important;
-  padding: 1rem 1.25rem !important;
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border) !important;
-  font-family: var(--font-body);
-}
-
-.search-label {
-  display: block;
-  max-width: 46rem;
-  margin: 0 auto 0.75rem;
-  color: var(--accent-blue);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-#nav-search-exit {
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.4rem 0.8rem;
-  background-color: var(--bg-surface);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-}
-
-#search-results-container {
-  max-width: 46rem;
-  margin: 2rem auto 0 !important;
-}
-
-#search-results-container li {
-  list-style: none;
-  margin-bottom: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background-color: var(--bg-surface);
-  transition: all 0.2s ease;
-}
-
-#search-results-container li:hover {
-  border-color: var(--accent-blue);
-  transform: translateY(-2px);
-}
-
-#search-results-container a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  text-decoration: none !important;
-}
-
-#search-results-container span {
-  color: var(--accent-blue);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-#search-results-container strong {
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-#search-results-container em {
-  color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-style: normal;
-  line-height: 1.6;
-}
-
-.search-empty {
-  padding: 1rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-
 /* --- 404 --- */
 .not-found-panel {
   max-width: 46rem;
@@ -2660,7 +2550,12 @@ pre {
   border-radius: 8px !important;
   padding: 1.5rem !important;
   position: relative;
-  overflow: visible !important;
+  overflow-x: auto !important;
+}
+
+:root:not(.light-mode) pre.astro-code,
+:root:not(.light-mode) pre.astro-code span {
+  color: var(--shiki-dark, inherit) !important;
 }
 
 .code-copy-btn {

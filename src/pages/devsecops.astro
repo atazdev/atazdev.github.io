@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { getAllPosts, getPostUrl, stripMarkdownLinks } from '../lib/posts';
+import { getAllPosts, getPostSummary, getPostTitle, getPostUrl } from '../lib/posts';
 
 const posts = (await getAllPosts()).filter(
   (post) =>
@@ -39,8 +39,8 @@ const posts = (await getAllPosts()).filter(
     {posts.map((post) => (
       <section class="resource-card">
         <span>{post.data.category || 'delivery'}</span>
-        <h3>{stripMarkdownLinks(post.data.title)}</h3>
-        <p>{post.data.summary || post.data.subtitle}</p>
+        <h3>{getPostTitle(post)}</h3>
+        <p>{getPostSummary(post)}</p>
         <a href={getPostUrl(post)}>Read note</a>
       </section>
     ))}

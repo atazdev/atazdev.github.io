@@ -4,9 +4,10 @@ import {
   formatDate,
   getAllPosts,
   getCategoryMap,
+  getPostSummary,
+  getPostTitle,
   getPostUrl,
   slugify,
-  stripMarkdownLinks,
 } from '../lib/posts';
 
 const allPosts = await getAllPosts();
@@ -39,15 +40,16 @@ const categories = [...categoryMap.keys()].sort();
         </div>
 
         <div class="topic-post-list">
-          {categoryMap.get(category)!.map((post) => (
-            <article class="topic-post">
-              <a href={getPostUrl(post)}>{stripMarkdownLinks(post.data.title)}</a>
-              {(post.data.summary || post.data.subtitle) && (
-                <p>{post.data.summary || post.data.subtitle}</p>
-              )}
-              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            </article>
-          ))}
+          {categoryMap.get(category)!.map((post) => {
+            const summary = getPostSummary(post);
+            return (
+              <article class="topic-post">
+                <a href={getPostUrl(post)}>{getPostTitle(post)}</a>
+                {summary && <p>{summary}</p>}
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              </article>
+            );
+          })}
         </div>
       </section>
     ))}

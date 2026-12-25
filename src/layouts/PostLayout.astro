@@ -7,10 +7,12 @@ import {
   type PostEntry,
   estimateReadMinutes,
   formatDate,
+  getPostSubtitle,
+  getPostSummary,
+  getPostTitle,
   getPostUrl,
   getRelatedPosts,
   slugify,
-  stripMarkdownLinks,
 } from '../lib/posts';
 
 interface Props {
@@ -22,7 +24,9 @@ interface Props {
 
 const { post, allPosts, prevPost, nextPost } = Astro.props;
 const { data } = post;
-const cleanTitle = stripMarkdownLinks(data.title);
+const cleanTitle = getPostTitle(post);
+const cleanSubtitle = getPostSubtitle(post);
+const cleanSummary = getPostSummary(post);
 const readMinutes = estimateReadMinutes(post.body);
 const relatedPosts = getRelatedPosts(post, allPosts, 3);
 const fullWidth = Boolean(data['full-width']);
@@ -39,7 +43,7 @@ const articleClasses = [
 
 <BaseLayout
   title={cleanTitle}
-  description={data.summary || data.subtitle || SITE.description}
+  description={cleanSummary || SITE.description}
   image={data['share-img'] || SITE.defaultShareImg}
   type="article"
   publishedTime={data.date.toISOString()}
@@ -52,7 +56,7 @@ const articleClasses = [
           <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
             <div class="post-heading">
               <h1>{cleanTitle}</h1>
-              {data.subtitle && <h2 class="post-subheading">{data.subtitle}</h2>}
+              {cleanSubtitle && <h2 class="post-subheading">{cleanSubtitle}</h2>}
               <span class="post-meta">Posted on {formatDate(data.date)}</span>
               {lastUpdated && (
                 <span class="post-meta">
@@ -132,17 +136,18 @@ const articleClasses = [
               <span>More to read</span>
             </div>
             <div class="related-post-grid">
-              {relatedPosts.map((related) => (
-                <a href={getPostUrl(related)}>
-                  <time datetime={related.data.date.toISOString()}>
-                    {formatDate(related.data.date)}
-                  </time>
-                  <strong>{stripMarkdownLinks(related.data.title)}</strong>
-                  {(related.data.summary || related.data.subtitle) && (
-                    <span>{related.data.summary || related.data.subtitle}</span>
-                  )}
-                </a>
-              ))}
+              {relatedPosts.map((related) => {
+                const relatedSummary = getPostSummary(related);
+                return (
+                  <a href={getPostUrl(related)}>
+                    <time datetime={related.data.date.toISOString()}>
+                      {formatDate(related.data.date)}
+                    </time>
+                    <strong>{getPostTitle(related)}</strong>
+                    {relatedSummary && <span>{relatedSummary}</span>}
+                  </a>
+                );
+              })}
             </div>
           </aside>
         )}
@@ -185,7 +190,7 @@ const articleClasses = [
               <a
                 class="page-link"
                 href={getPostUrl(prevPost)}
-                title={stripMarkdownLinks(prevPost.data.title)}
+                title={getPostTitle(prevPost)}
               >
                 &larr; Previous
               </a>
@@ -199,7 +204,7 @@ const articleClasses = [
               <a
                 class="page-link"
                 href={getPostUrl(nextPost)}
-                title={stripMarkdownLinks(nextPost.data.title)}
+                title={getPostTitle(nextPost)}
               >
                 Next &rarr;
               </a>

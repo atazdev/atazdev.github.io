@@ -2,10 +2,11 @@ import {
   formatIsoDate,
   getAllPosts,
   getCategoryMap,
+  getPostSummary,
+  getPostTitle,
   getPostUrl,
   getTagMap,
   getTopTags,
-  stripMarkdownLinks,
   truncateWords,
 } from '../../../lib/posts';
 
@@ -25,11 +26,11 @@ export async function GET() {
       top_tags: getTopTags(posts, 5),
     },
     latest_posts: posts.slice(0, 5).map((post) => ({
-      title: stripMarkdownLinks(post.data.title),
+      title: getPostTitle(post),
       url: getPostUrl(post),
       date: formatIsoDate(post.data.date),
       category: post.data.category || 'General',
-      summary: truncateWords(post.data.summary || post.data.subtitle || '', 10),
+      summary: truncateWords(getPostSummary(post), 10),
     })),
     featured_projects: [
       { name: 'Bunker Clearance', status: 'LIVE', load: 100 },

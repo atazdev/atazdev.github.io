@@ -7,7 +7,10 @@ export default defineConfig({
   integrations: [react(), sitemap()],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark',
+      themes: {
+        dark: 'github-dark',
+        light: 'github-light',
+      },
     },
   },
 });
