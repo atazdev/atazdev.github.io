@@ -47,7 +47,7 @@ services:
 
   # Optional: nginx reverse proxy with SSL (for production deployment)
   nginx-proxy:
-    image: nginx:1.25-alpine
+    image: nginx:1.27-alpine
     container_name: jekyll-nginx-proxy
     ports:
       - "80:80"

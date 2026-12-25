@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Base stage with common dependencies
-FROM ruby:3.1-alpine AS base
+FROM ruby:3.3-alpine AS base
 
 # Install common dependencies in a single layer
 RUN apk add --no-cache \
@@ -46,7 +46,7 @@ COPY . .
 RUN bundle exec jekyll build --destination /srv/jekyll/_site
 
 # Production stage - lightweight nginx server
-FROM nginx:1.25-alpine AS production
+FROM nginx:1.27-alpine AS production
 
 # Copy custom nginx configuration
 COPY <<EOF /etc/nginx/conf.d/default.conf

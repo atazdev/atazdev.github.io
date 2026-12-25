@@ -50,12 +50,27 @@
       return;
     }
 
-    resultsContainer.innerHTML = filtered.map(item => `
-      <a href="${item.url}" class="search-result-item">
-        <div class="search-result-title">${item.title}</div>
-        <div class="search-result-summary">${item.summary}</div>
-      </a>
-    `).join('');
+    resultsContainer.textContent = '';
+    const fragment = document.createDocumentFragment();
+    filtered.forEach(item => {
+      const link = document.createElement('a');
+      const safeUrl = typeof item.url === 'string' && (/^\//.test(item.url) || /^https?:\/\//i.test(item.url)) ? item.url : '#';
+      link.href = safeUrl;
+      link.className = 'search-result-item';
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'search-result-title';
+      titleEl.textContent = item.title || '';
+
+      const summaryEl = document.createElement('div');
+      summaryEl.className = 'search-result-summary';
+      summaryEl.textContent = item.summary || '';
+
+      link.appendChild(titleEl);
+      link.appendChild(summaryEl);
+      fragment.appendChild(link);
+    });
+    resultsContainer.appendChild(fragment);
   }
 
   function highlightItem(items) {
