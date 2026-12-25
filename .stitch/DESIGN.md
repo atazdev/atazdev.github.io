@@ -78,7 +78,7 @@ Ataz Labs should feel like a thoughtful engineering notebook: precise, calm, rea
 
 ## Implementation Notes
 
-- Prefer structural HTML classes over inherited Beautiful Jekyll float behavior.
+- Prefer structural HTML classes and clean-room Astro layouts over legacy float behavior.
 - Keep cards responsive with CSS grid, not manual image switching.
 - Use human-readable public dates on the feed.
 - Keep future Stitch generations aligned to the quiet journal direction.

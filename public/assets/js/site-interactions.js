@@ -363,10 +363,12 @@
         usedIds[heading.id] = 1;
       }
 
+      var headingText = heading.textContent.trim();
+
       var anchor = document.createElement('a');
       anchor.className = 'heading-anchor';
       anchor.href = '#' + heading.id;
-      anchor.setAttribute('aria-label', 'Copy link to ' + heading.textContent);
+      anchor.setAttribute('aria-label', 'Copy link to ' + headingText);
       anchor.textContent = '#';
       anchor.addEventListener('click', function () {
         var url = window.location.origin + window.location.pathname + '#' + heading.id;
@@ -380,7 +382,7 @@
         var item = document.createElement('li');
         var link = document.createElement('a');
         link.href = '#' + heading.id;
-        link.textContent = heading.childNodes[0].textContent || heading.textContent;
+        link.textContent = headingText;
         item.appendChild(link);
         tocList.appendChild(item);
       }

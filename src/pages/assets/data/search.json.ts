@@ -1,16 +1,17 @@
 import {
   formatDate,
   getAllPosts,
+  getPostSummary,
+  getPostTitle,
   getPostUrl,
-  stripMarkdownLinks,
 } from '../../../lib/posts';
 
 export async function GET() {
   const posts = await getAllPosts();
   const items = posts.map((post) => ({
-    title: stripMarkdownLinks(post.data.title),
+    title: getPostTitle(post),
     url: getPostUrl(post),
-    summary: (post.data.summary || post.data.subtitle || '').replace(/\s+/g, ' ').trim(),
+    summary: getPostSummary(post),
     date: formatDate(post.data.date),
   }));
 

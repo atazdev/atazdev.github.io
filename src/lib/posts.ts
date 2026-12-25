@@ -14,6 +14,20 @@ export function stripMarkdownLinks(text: string): string {
   return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 }
 
+export function getPostTitle(post: PostEntry): string {
+  return stripMarkdownLinks(post.data.title);
+}
+
+export function getPostSubtitle(post: PostEntry): string {
+  return post.data.subtitle ? stripMarkdownLinks(post.data.subtitle) : '';
+}
+
+export function getPostSummary(post: PostEntry): string {
+  return stripMarkdownLinks(post.data.summary || post.data.subtitle || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function stripHtml(text: string): string {
   return text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }

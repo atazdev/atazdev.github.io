@@ -1,31 +1,32 @@
 # Define standard eol format
 
-# Web Files
+# Web & Astro Files
+*.astro text eol=lf
 *.html text eol=lf
 *.md text eol=lf
 *.css text eol=lf
+*.scss text eol=lf
 *.js text eol=lf
-
-# Jekyll related files
+*.mjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.svg text eol=lf
 *.yml text eol=lf
+*.yaml text eol=lf
 
 # Git related files
-.gittattributes text eol=lf
+.gitattributes text eol=lf
 .gitignore text eol=lf
 .gitkeep text eol=lf
 
-# Ruby files
-*.rb text eol=lf
-Gemfile text eol=lf
-Gemfile.lock text eol=lf
-
-# Github specific fies
-LICENCE text eol=lf
+# Repository metadata
+LICENSE text eol=lf
 
 # Docker specific files
 Dockerfile text eol=lf
+.dockerignore text eol=lf
 
-# VSCode files
+# Config & JSON files
 *.json text eol=lf
 
 # General multimedia files

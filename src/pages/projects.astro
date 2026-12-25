@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE } from '../lib/site';
-import { formatDate, getAllPosts, getPostUrl, stripMarkdownLinks } from '../lib/posts';
+import { formatDate, getAllPosts, getPostSummary, getPostTitle, getPostUrl } from '../lib/posts';
 
 const projectPosts = (await getAllPosts()).filter((post) => post.data.category === 'projects');
 ---
@@ -149,8 +149,8 @@ const projectPosts = (await getAllPosts()).filter((post) => post.data.category =
         {projectPosts.map((post) => (
           <section class="resource-card category-projects">
             <span>{post.data.category} &middot; {formatDate(post.data.date)}</span>
-            <h3>{stripMarkdownLinks(post.data.title)}</h3>
-            <p>{post.data.summary || post.data.subtitle}</p>
+            <h3>{getPostTitle(post)}</h3>
+            <p>{getPostSummary(post)}</p>
             <a href={getPostUrl(post)}>Read note</a>
           </section>
         ))}

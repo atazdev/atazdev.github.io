@@ -19,7 +19,7 @@ tags: [projects, game, html, css, javascript, svg, web-audio, static-web]
 
 ### Why It Matters
 
-Static web architecture does not have to mean static experiences. Shipping an interactive application as self-contained HTML, CSS, and JavaScript eliminates dependency drift, bundler fragility, and backend hosting requirements while remaining instantaneously playable on any modern browser — including directly from a static Jekyll site at [`/projects/bunker-clearance/`](/projects/bunker-clearance/).
+Static web architecture does not have to mean static experiences. Shipping an interactive application as self-contained HTML, CSS, and JavaScript eliminates dependency drift, bundler fragility, and backend hosting requirements while remaining instantaneously playable on any modern browser — including directly from a static Astro site at [`/projects/bunker-clearance/`](/projects/bunker-clearance/).
 
 ### The Details
 
