@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /dashboard/
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/dashboard/favicon.svg' | relative_url }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATAZ_COMMAND_CENTER // Dashboard</title>
+    <link rel="stylesheet" href="{{ '/assets/dashboard/dashboard.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+    <script type="module" src="{{ '/assets/dashboard/dashboard.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
