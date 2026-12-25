@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunker Clearance: 5 Rungs Down — Tactical &amp; Trivia Descent</title>
+  <meta name="description" content="Descend 130 meters beneath Fort Douaumont-IX through tactical puzzles, steam manifolds, sub-bus power routing, and escalating trivia gates to earn passage to the Deep Core Sanctuary." />
+  <meta name="theme-color" content="#0c0e10" />
+  <meta property="og:title" content="Bunker Clearance: 5 Rungs Down" />
+  <meta property="og:description" content="An interactive narrative, engineering puzzle, and trivia descent from a frozen polygonal fortress down to a hidden closed-loop Sanctuary." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Brutalist CRT Scanline Overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- TOP TELEMETRY BAR -->
+  <header id="top-header" class="theme-card top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div id="header-badge" class="header-badge">DOUAUMONT-IX</div>
+        <div>
+          <h1 id="game-title" class="game-title">BUNKER CLEARANCE: 5 RUNGS DOWN</h1>
+          <p id="header-subtitle" class="header-subtitle">
+            SECTOR CARAPACE // ATMOSPHERIC SEAL: ENGAGED
+          </p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <a href="/projects/" class="btn btn-ghost" title="Back to Projects">
+          ← PROJECTS
+        </a>
+        <div id="depth-readout" class="depth-readout" aria-live="polite">
+          DEPTH: <span id="depth-val">0m</span>
+        </div>
+        <button id="audio-btn" type="button" onclick="BunkerGame.toggleAudio()" class="btn btn-amber-soft" aria-pressed="false" title="Toggle synthesized audio (Shortcut: M)">
+          <span id="audio-icon" aria-hidden="true">🔇</span>
+          <span id="audio-label">AUDIO: OFF</span>
+        </button>
+        <button id="reset-btn" type="button" onclick="BunkerGame.resetGame()" class="btn btn-ghost" title="Restart descent from Rung 1">
+          ↺ RESET
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE GRID -->
+  <main class="workspace-grid">
+
+    <!-- LEFT / PRIMARY VIEWPORT & INTERACTION DECK -->
+    <section class="primary-column" aria-label="Mission Viewport and Controls">
+
+      <!-- SCENE HEADER BANNER -->
+      <div id="scene-banner" class="theme-card scene-banner">
+        <div>
+          <div id="rung-tag" class="rung-tag">RUNG 01 // SURFACE APPROACH</div>
+          <h2 id="scene-title" class="scene-title">THE CARAPACE (0m)</h2>
+        </div>
+        <div id="ambient-status" class="ambient-status" aria-live="polite">
+          EXT. TEMP: -28°C // TURRET SWEEP ACTIVE
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SVG VIEWPORT -->
+      <div id="viewport-frame" class="theme-card viewport-frame">
+        <div id="svg-stage" class="svg-stage">
+          <!-- Dynamic Scene SVG injected by js/scenes.js -->
+        </div>
+
+        <!-- Live Trivia Sector & Score Pill -->
+        <div id="trivia-hud-pill" class="trivia-hud-pill" aria-live="polite">
+          <span class="hud-sector" id="hud-sector-name">🎲 RANDOM MIX</span>
+          <span class="hud-sep" aria-hidden="true">|</span>
+          <span class="hud-score" id="hud-trivia-score">TRIVIA: 0/0</span>
+        </div>
+
+        <!-- Inspection Toast / Hotspot Drawer -->
+        <div id="inspect-box" class="inspect-box hidden" role="status" aria-live="polite">
+          <div class="inspect-row">
+            <div>
+              <div id="inspect-title" class="inspect-title">INSPECTION LOG</div>
+              <p id="inspect-text" class="inspect-text"></p>
+            </div>
+            <button id="inspect-close-btn" type="button" onclick="BunkerGame.closeInspect()" class="inspect-close" aria-label="Close inspection log">
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NARRATIVE & HANDS-ON PUZZLE DECK -->
+      <div id="interaction-deck" class="theme-card interaction-deck" aria-live="polite">
+        <!-- Dynamic narrative + puzzle controls injected by js/game.js -->
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: CROSS-SECTION MAP & OBSERVATION NOTEBOOK -->
+    <aside class="sidebar-column" aria-label="Cross-Section Map and Observation Notebook">
+
+      <!-- ARCHITECTURAL CROSS-SECTION DEPTH MAP -->
+      <div class="theme-card sidebar-card">
+        <div class="row-between">
+          <h3 id="map-heading" class="sidebar-heading text-amber">ARCHITECTURAL CROSS-SECTION</h3>
+          <span class="text-xs text-dim">FORT MASSIF</span>
+        </div>
+
+        <div class="map-frame">
+          <svg viewBox="0 0 320 230" class="scene-svg" role="img" aria-label="Subterranean cross-section depth map from 0 meters to minus 130 meters">
+            <!-- Earth Strata Layers -->
+            <rect x="0" y="0" width="320" height="46" fill="#1b242c"/>
+            <rect x="0" y="46" width="320" height="45" fill="#231f1d"/>
+            <rect x="0" y="91" width="320" height="45" fill="#1d1918"/>
+            <rect x="0" y="136" width="320" height="45" fill="#161313"/>
+            <rect x="0" y="181" width="320" height="49" fill="#120e10"/>
+
+            <!-- Snow Ridge & Carapace Profile -->
+            <path d="M0 44 Q70 34 115 24 L210 24 Q255 34 320 44 L320 46 L0 46 Z" fill="#6d7b88" opacity="0.5"/>
+            <path d="M135 24 A10 7 0 0 1 155 24 Z" fill="#0e1114" stroke="#6bc2d4" stroke-width="0.8"/>
+            <path d="M175 24 A10 7 0 0 1 195 24 Z" fill="#0e1114" stroke="#6bc2d4" stroke-width="0.8"/>
+
+            <!-- Subterranean Shafts & Chambers -->
+            <rect x="75" y="54" width="145" height="20" rx="2" fill="#2a3038" stroke="#4d5866" stroke-width="1.2"/>
+            <path d="M205 74 L105 122 L105 134 L218 80 Z" fill="#252b33" stroke="#4d5866" stroke-width="1.2"/>
+            <rect x="70" y="142" width="120" height="22" rx="3" fill="#242a32" stroke="#4d5866" stroke-width="1.2"/>
+            <rect id="map-sanctuary-box" x="125" y="186" width="165" height="32" rx="8" fill="#2c221e" stroke="#8c6239" stroke-width="1.5"/>
+
+            <!-- Depth Guide Lines -->
+            <g stroke="#475569" stroke-dasharray="2,2" stroke-width="0.7" font-size="8" fill="#94a3b8" font-family="monospace">
+              <line x1="36" y1="30" x2="115" y2="30"/><text x="6" y="33" stroke="none">0m</text>
+              <line x1="36" y1="64" x2="75" y2="64"/><text x="6" y="67" stroke="none">-20m</text>
+              <line x1="36" y1="105" x2="145" y2="105"/><text x="6" y="108" stroke="none">-50m</text>
+              <line x1="36" y1="153" x2="70" y2="153"/><text x="6" y="156" stroke="none">-90m</text>
+              <line x1="36" y1="202" x2="125" y2="202"/><text x="6" y="205" stroke="none">-130m</text>
+            </g>
+
+            <!-- Active Player Beacon Marker -->
+            <g id="map-marker-group" transform="translate(165, 30)" class="map-marker">
+              <circle r="9" fill="#f59e0b" opacity="0.28" class="hotspot-ring"/>
+              <circle r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 5 Rung Stage List -->
+        <div id="rung-list" class="rung-list"></div>
+      </div>
+
+      <!-- OBSERVATION NOTEBOOK -->
+      <div class="theme-card sidebar-card">
+        <div class="row-between mb-2">
+          <h3 id="notebook-heading" class="sidebar-heading text-cyan">OBSERVATION NOTEBOOK</h3>
+          <span id="clue-counter" class="status-pill">0 CLUES</span>
+        </div>
+        <p class="text-xs text-dim mb-3">
+          Inspect viewport anomalies &amp; details. Keen observation reveals what lies beneath the surface.
+        </p>
+        <div id="notebook-entries" class="notebook-entries">
+          <div class="notebook-empty">
+            Click pulsing amber targets in the viewport to log field observations.
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="shortcuts-bar">
+    <span>
+      Shortcuts: <kbd>Space</kbd> Sprint (Rung 1) · <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> Trivia · <kbd>Esc</kbd> Close Scanner · <kbd>M</kbd> Audio
+    </span>
+    <span id="save-indicator">Progress auto-saved locally</span>
+  </footer>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/scenes.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
